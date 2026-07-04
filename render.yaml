@@ -1,0 +1,6 @@
+services:
+  - name: signal-loss
+    type: web
+    runtime: static
+    staticPublishPath: .
+    buildCommand: "echo 'static site, no build needed'"
