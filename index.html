@@ -166,6 +166,11 @@
     margin: 0 auto;
     padding: 0 var(--pad);
   }
+  /* Direct-child paragraphs are running prose — keep them at a readable
+     measure even in a wide section. Doesn't touch text nested inside
+     panels, cards, or grids (not a direct child), or elements with their
+     own explicit inline max-width (higher specificity wins). */
+  .wrap-wide > p{ max-width: 70ch; }
 
   section{ padding: 108px 0; position: relative; }
   section + section{ border-top: 1px solid var(--line-soft); }
@@ -605,7 +610,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap-wide">
       <div class="eyebrow">A FIELD NOTE ON TELECOM CHURN</div>
       <h1>SIGNAL<br><span>LOSS</span></h1>
       <p class="lede">Every operator can score who's about to leave. Almost none can act before they do. The gap between those two things is where the revenue goes.</p>
@@ -712,7 +717,7 @@
 
   <!-- STAKES -->
   <section data-mode="calm">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">BEFORE THE DIAGNOSIS</div>
       <h2 class="chapter-title">Three numbers that show up in almost every operator engagement</h2>
       <p class="dim" style="margin-top:18px; max-width:60ch;">These aren't one company's numbers — they're patterns that recur across two decades of churn-analytics work in telecom, cable, and pay-TV, regardless of geography or generation of technology. They're the reason this piece exists.</p>
@@ -739,7 +744,7 @@
 
   <!-- CHAPTER 1 -->
   <section data-mode="drop">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CHAPTER ONE — THE REACTIVE LOOP</div>
       <h2 class="chapter-title">The default process was built to explain churn after it happens, not to stop it while it's happening.</h2>
 
@@ -956,7 +961,7 @@
 
   <!-- CHAPTER 3 -->
   <section data-mode="calm">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CHAPTER THREE — THE CEILING</div>
       <h2 class="chapter-title">A better score doesn't fix a slow, generic response.</h2>
 
@@ -993,7 +998,7 @@
 
   <!-- CHAPTER 4 -->
   <section data-mode="reconnect">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CHAPTER FOUR — FROM CAMPAIGNS TO JOURNEYS</div>
       <h2 class="chapter-title">The same shift already happened in retail banking. It's overdue here.</h2>
 
@@ -1058,7 +1063,7 @@
 
   <!-- CHAPTER 5 -->
   <section data-mode="calm">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CHAPTER FIVE — THE CONTINUOUS LOOP</div>
       <h2 class="chapter-title">Agentic AI doesn't replace the churn playbook. It runs it continuously.</h2>
 
@@ -1137,7 +1142,7 @@
 
   <!-- CHAPTER 6 -->
   <section data-mode="reconnect">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CHAPTER SIX — GETTING STARTED</div>
       <h2 class="chapter-title">None of this requires disbanding what you already have.</h2>
       <p class="lede" style="margin-top:24px;">Every existing risk model, offer catalog, and campaign system stays. An agent is a faster, event-triggered action layer sitting on top of what's already built — not a replacement for it. The rollout that works is narrow and boring, not a rip-and-replace.</p>
@@ -1184,7 +1189,7 @@
 
   <!-- CLOSING -->
   <section data-mode="calm">
-    <div class="wrap reveal">
+    <div class="wrap-wide reveal">
       <div class="eyebrow">CLOSING NOTE</div>
       <h2 class="chapter-title">Questions worth sitting with, not answering on the spot.</h2>
 
