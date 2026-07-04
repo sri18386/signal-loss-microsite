@@ -40,7 +40,8 @@
     --paper-dim: #cfc6b3;
     --mute: #86a196;
     --mute-2: #5c766c;
-    --max-w: 720px;
+    --max-w: 760px;
+    --max-w-wide: 1100px;
     --pad: clamp(20px, 5vw, 64px);
   }
 
@@ -61,6 +62,7 @@
     font-size: 17px;
     -webkit-font-smoothing: antialiased;
     background-image:
+      repeating-linear-gradient(180deg, rgba(140,161,150,0.028) 0px, rgba(140,161,150,0.028) 1px, transparent 1px, transparent 46px),
       radial-gradient(ellipse 900px 500px at 15% -5%, rgba(242,167,58,0.06), transparent 60%),
       radial-gradient(ellipse 700px 600px at 100% 30%, rgba(95,217,196,0.05), transparent 55%);
   }
@@ -123,6 +125,16 @@
     #rail, .rail-label{ display:none; }
   }
 
+  #rail-right{
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    width: 1px;
+    z-index: 40;
+    background: var(--line-soft);
+    pointer-events: none;
+  }
+  @media (max-width: 1280px){ #rail-right{ display:none; } }
+
   .hud{
     position: fixed;
     top: 0; right: 0;
@@ -150,7 +162,7 @@
     padding: 0 var(--pad);
   }
   .wrap-wide{
-    max-width: 980px;
+    max-width: var(--max-w-wide);
     margin: 0 auto;
     padding: 0 var(--pad);
   }
@@ -586,6 +598,7 @@
 
 <div id="rail"><canvas id="rail-canvas"></canvas></div>
 <div class="rail-label mono">SIGNAL&nbsp;MONITOR&nbsp;·&nbsp;SCROLL&nbsp;POSITION</div>
+<div id="rail-right"></div>
 <div class="hud"><span class="dot"></span><span id="hud-pct" class="tab-nums">00%</span></div>
 
 <main>
